@@ -30,5 +30,13 @@ window.SUBJECTS=[
   "file": "data/swe.js",
   "count": 120,
   "topics": 8
+ },
+ {
+  "id": "security",
+  "title": "Безпека програм та даних",
+  "hint": "CIA, мережі, атаки, брандмауери, криптографія, Linux",
+  "file": "data/security.js",
+  "count": 133,
+  "topics": 8
  }
 ];

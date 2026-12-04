@@ -210,6 +210,8 @@ h2{font-family:var(--display);font-weight:500;font-size:18px}
 .opt .fm.dg,.so .fm.dg,.mr .fm.dg{max-height:130px}
 .ov{border-top:1.5px solid currentColor;padding-top:1px}
 .ov2{border-top:4.5px double currentColor}
+.fm.sch,.opt .fm.sch,.so .fm.sch,.mr .fm.sch,.ml .fm.sch{max-height:240px;max-width:100%}
+.opt .fm.sch{margin-top:0}
 .hint{margin:-8px 0 14px;color:var(--muted);font-size:14px}
 .opt .ltr.sq{border-radius:8px}
 .blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--accent);margin:0 .15em;vertical-align:baseline}
@@ -300,6 +302,11 @@ button,.chip,.opt,.pk,.nav button{touch-action:manipulation}
   .mrow{padding:10px}
   .mrow .ml{flex-basis:100%}
 }
+@media (max-width:640px){
+  .opt:has(.fm.sch){flex-direction:column;align-items:flex-start;gap:8px}
+  .opt:has(.fm.sch) .tx{width:100%;padding-top:0}
+  .opt .fm.sch{width:100%;max-height:none}
+}
 @media (max-width:380px){
   h1{font-size:25px}
   .subj h2{font-size:18px}
@@ -339,7 +346,7 @@ function mx(kind,body){
 }
 function fmt(s){
   return esc(s).replace(/\[\[(f|det|mat|brace|sys|v|ov2|ov|img):([\s\S]*?)\]\]/g,function(m,k,b){
-    if(k==='img')return '<img class="fm'+(/\.svg$/.test(b)?' dg':'')+'" src="data/img/'+b+'" alt="малюнок">';
+    if(k==='img')return '<img class="fm'+(/\.svg$/.test(b)?' dg':'')+(/^bz\//.test(b)?' sch':'')+'" src="data/img/'+b+'" alt="схема">';
     if(k==='ov')return '<span class="ov">'+b+'</span>';
     if(k==='ov2')return '<span class="ov ov2">'+b+'</span>';
     if(k==='f'){let i=b.indexOf('§'),sep=1;if(i<0){i=b.indexOf('|');}if(i<0)return b;return '<span class="frac"><span class="n">'+b.slice(0,i)+'</span><span class="d">'+b.slice(i+sep)+'</span></span>';}
