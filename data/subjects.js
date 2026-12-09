@@ -38,5 +38,21 @@ window.SUBJECTS=[
   "file": "data/security.js",
   "count": 133,
   "topics": 8
+ },
+ {
+  "id": "amo",
+  "title": "АМО",
+  "hint": "Матриці, визначники, СЛАР, похибки, чисельні методи",
+  "file": "data/amo.js",
+  "count": 30,
+  "topics": 4
+ },
+ {
+  "id": "amo2",
+  "title": "АМО: питання зі списку",
+  "hint": "94 питання зі списку викладача, відповіді складені без ключа",
+  "file": "data/amo2.js",
+  "count": 94,
+  "topics": 5
  }
 ];

@@ -325,7 +325,7 @@ button,.chip,.opt,.pk,.nav button{touch-action:manipulation}
   <main id="app"></main>
   <noscript><p>Для роботи сайту потрібен JavaScript.</p></noscript>
 </div>
-<script src="data/subjects.js?v=20261207c"></script>
+<script src="data/subjects.js?v=20261209b"></script>
 <script>
 (function(){
 'use strict';
@@ -382,7 +382,7 @@ function subjMeta(id){return subjects.find(s=>s.id===id);}
 function loadBank(id){
   window.QUESTION_BANKS=window.QUESTION_BANKS||{};
   if(window.QUESTION_BANKS[id])return Promise.resolve(window.QUESTION_BANKS[id]);
-  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261207c';s.onload=()=>res(window.QUESTION_BANKS[id]);s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
+  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261209b';s.onload=()=>res(window.QUESTION_BANKS[id]);s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
 }
 /* ================= навігація ================= */
 function go(name){if(location.hash.slice(1)===name){route();}else{location.hash=name;}}
