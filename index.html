@@ -150,6 +150,29 @@ h2{font-family:var(--display);font-weight:500;font-size:18px}
 #dm .dm-play{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);text-align:center;padding:24px;font-weight:700;font-size:clamp(16px,4vw,24px)}
 #dm .dm-play button{font-size:20px;padding:14px 28px}
 @media (prefers-reduced-motion:reduce){#dm .dm-l.on{animation-duration:.01s}}
+/* ===== сумний едіт (<80%) ===== */
+#sd{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;color:#fff;font-family:var(--display);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#sd .sd-stage{position:absolute;inset:0;will-change:transform}
+#sd .sd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 0%;transform-origin:50% 22%;filter:grayscale(1) contrast(1.05) brightness(.5) blur(6px);will-change:transform,filter}
+#sd .sd-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,70,130,.55),rgba(10,20,50,.7));mix-blend-mode:multiply;pointer-events:none}
+#sd .sd-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,0) 20%,rgba(0,0,10,.88) 100%);pointer-events:none}
+#sd .sd-rain,#sd .sd-rain2{position:absolute;inset:-20% 0 0 0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(104deg,transparent 0 9px,rgba(170,195,255,.14) 9px 10px,transparent 10px 23px);background-size:200px 200px;animation:sdrain .55s linear infinite}
+#sd .sd-rain2{opacity:.3;background-size:130px 130px;animation-duration:.8s;animation-direction:reverse}
+@keyframes sdrain{from{background-position:0 0}to{background-position:-40px 200px}}
+#sd .sd-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,rgba(255,255,255,.6) 0,rgba(255,255,255,.6) 1px,transparent 1px,transparent 4px);mix-blend-mode:overlay}
+#sd .sd-fade{position:absolute;inset:0;background:#000;opacity:1;pointer-events:none}
+#sd .sd-cap{position:absolute;left:0;right:0;bottom:9%;display:flex;flex-direction:column;align-items:center;gap:.35em;text-align:center;padding:0 16px;pointer-events:none}
+#sd .sd-l{font-weight:700;font-size:clamp(22px,6.4vw,58px);line-height:1.1;opacity:0;filter:blur(8px);transform:translateY(10px);transition:opacity 1.1s ease,filter 1.1s ease,transform 1.1s ease;text-shadow:0 2px 18px #000,0 0 3px #000}
+#sd .sd-l.b{font-size:clamp(26px,7.6vw,70px);color:#c9d6ff}
+#sd .sd-l.s{font-size:clamp(14px,3.4vw,22px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#aab4d6}
+#sd .sd-l.on{opacity:1;filter:none;transform:none}
+#sd .sd-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:8px;padding:12px;z-index:3}
+#sd .sd-b{appearance:none;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;border-radius:99px;padding:9px 15px;font:600 14px/1 var(--display,system-ui);cursor:pointer;backdrop-filter:blur(4px)}
+#sd .sd-b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#sd .sd-play{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,10,.78);text-align:center;padding:24px;font-weight:700;font-size:clamp(16px,4vw,24px)}
+#sd .sd-play button{font-size:20px;padding:14px 28px}
+@media (prefers-reduced-motion:reduce){#sd .sd-rain,#sd .sd-rain2{animation:none}}
+
 
 .qtext{font-size:clamp(18px,3.4vw,21px);font-weight:500;line-height:1.45;margin:0 0 18px;overflow-wrap:anywhere}
 .opts{display:flex;flex-direction:column;gap:10px}
@@ -351,7 +374,7 @@ button,.chip,.opt,.pk,.nav button{touch-action:manipulation}
   <main id="app"></main>
   <noscript><p>Для роботи сайту потрібен JavaScript.</p></noscript>
 </div>
-<script src="data/subjects.js?v=20261211e"></script>
+<script src="data/subjects.js?v=20261211f"></script>
 <script>
 (function(){
 'use strict';
@@ -408,7 +431,7 @@ function subjMeta(id){return subjects.find(s=>s.id===id);}
 function loadBank(id){
   window.QUESTION_BANKS=window.QUESTION_BANKS||{};
   if(window.QUESTION_BANKS[id])return Promise.resolve(window.QUESTION_BANKS[id]);
-  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261211e';s.onload=()=>{if(id==='prompt')dmLoad();res(window.QUESTION_BANKS[id]);};s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
+  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261211f';s.onload=()=>{if(id==='prompt'){dmLoad();sdLoad();}res(window.QUESTION_BANKS[id]);};s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
 }
 /* ================= навігація ================= */
 function go(name){if(location.hash.slice(1)===name){route();}else{location.hash=name;}}
@@ -557,7 +580,7 @@ function finish(auto){
   s.ok=ok;s.pct=Math.round(ok/s.items.length*100);
   if(s.mode==='exam'){const ex=store.sub(sid).exams;ex.unshift({ts:Date.now(),pct:s.pct,ok:ok,n:s.items.length,sec:Math.round(s.sec)});ex.length=Math.min(ex.length,20);}
   store.save();go(sid+'-result');
-  if(demchynaOK(s))showDemchyna(s.pct);
+  if(editOK(s))showEdit(s.pct);
 }
 
 /* ================= едіт «Демчина пишається тобою» ================= */
@@ -565,7 +588,7 @@ const DM={drop:4.22,assets:null,open:false};
 function dmLoad(){
   if(DM.assets)return DM.assets;
   DM.assets=new Promise(res=>{
-    const v='?v=20261211e';
+    const v='?v=20261211f';
     const img=new Image();img.src='data/edit/demchyna.jpg'+v;
     const sc=document.createElement('script');sc.src='data/edit/env.js'+v;
     const au=new Audio();au.preload='auto';au.src='data/edit/drop.mp3'+v;
@@ -583,7 +606,7 @@ function dmClose(){
 }
 function dmKey(e){if(e.key==='Escape')dmClose();}
 async function showDemchyna(pct){
-  if(DM.open)dmClose();
+  dmClose();sdClose();
   DM.open=true;
   const A=await dmLoad();
   if(!DM.open)return;
@@ -651,6 +674,77 @@ async function showDemchyna(pct){
   play();
 }
 function demchynaOK(s){return s&&s.sid==='prompt'&&s.pct>=80&&s.items.length>=10;}
+
+const SD={assets:null};
+function sdLoad(){
+  if(SD.assets)return SD.assets;
+  SD.assets=new Promise(res=>{
+    const v='?v=20261211f';
+    const img=new Image();img.src='data/edit/sad.jpg'+v;
+    const sc=document.createElement('script');sc.src='data/edit/env_sad.js'+v;
+    const au=new Audio();au.preload='auto';au.src='data/edit/sad.mp3'+v;
+    let n=0;const done=()=>{if(++n===2)res({img:img,au:au});};
+    img.onload=img.onerror=done;sc.onload=sc.onerror=done;document.head.appendChild(sc);
+  });
+  return SD.assets;
+}
+function sdClose(){
+  const el=document.getElementById('sd');if(!el)return;
+  if(el._raf)cancelAnimationFrame(el._raf);
+  if(el._au){try{el._au.pause();}catch(e){}}
+  el.remove();DM.open=false;document.removeEventListener('keydown',sdKey);document.body.style.overflow='';
+}
+function sdKey(e){if(e.key==='Escape')sdClose();}
+async function showSad(pct){
+  if(DM.open){dmClose();sdClose();}
+  DM.open=true;
+  const A=await sdLoad();
+  if(!DM.open)return;
+  const el=document.createElement('div');el.id='sd';el.setAttribute('role','dialog');el.setAttribute('aria-label','Результат нижче 80%');
+  const src=A.img.src;
+  el.innerHTML='<div class="sd-stage"><img class="sd-img" alt="" src="'+src+'"><div class="sd-tint"></div><div class="sd-rain"></div><div class="sd-rain2"></div><div class="sd-vig"></div><div class="sd-grain"></div>'+
+   '<div class="sd-cap"><div class="sd-l b">Ой, рібятки, рібятки…</div><div class="sd-l b">ви хуже за індусів</div><div class="sd-l s">Результат: '+pct+'% · треба 80%+</div></div></div>'+
+   '<div class="sd-fade"></div>'+
+   '<div class="sd-top"><button class="sd-b" data-a="x">✕ Закрити</button><span><button class="sd-b" data-a="r">↻ Ще раз</button> <button class="sd-b" data-a="m" aria-pressed="false">🔊</button></span></div>';
+  document.body.appendChild(el);document.body.style.overflow='hidden';
+  document.addEventListener('keydown',sdKey);
+  const au=A.au;el._au=au;
+  const stage=el.querySelector('.sd-stage'),img=el.querySelector('.sd-img'),vig=el.querySelector('.sd-vig'),fade=el.querySelector('.sd-fade'),L=[].slice.call(el.querySelectorAll('.sd-l'));
+  const ENV=window.SAD_ENV||[];const NF=ENV.length;const TIMES=[3.2,7.0,12.0];const DUR=26;
+  function frame(){
+    el._raf=requestAnimationFrame(frame);
+    const t=au.currentTime,i=Math.min(NF-1,Math.max(0,Math.floor(t*25)));
+    const v=NF?ENV[i]/255:0,pr=Math.min(1,t/DUR);
+    const ease=1-Math.pow(1-pr,2);
+    const sc=1+.1*ease+.01*v,blur=Math.max(0,6*(1-Math.min(1,t/3.5)));
+    img.style.transform='scale('+sc.toFixed(3)+')';
+    img.style.filter='grayscale(1) contrast(1.05) brightness('+(.5+.18*Math.min(1,t/4)+.08*v).toFixed(2)+') blur('+blur.toFixed(1)+'px)';
+    vig.style.opacity=(1-.18*v).toFixed(2);
+    stage.style.transform='translateY('+(Math.sin(t*1.3)*2).toFixed(1)+'px)';
+    const fin=Math.min(1,t/1.2),fout=t>DUR-2.5?Math.min(1,(t-(DUR-2.5))/2.4):0;
+    fade.style.opacity=Math.max(1-fin,fout).toFixed(2);
+    for(let k=0;k<TIMES.length;k++)L[k].classList.toggle('on',t>=TIMES[k]);
+  }
+  function play(){
+    L.forEach(x=>x.classList.remove('on'));try{au.currentTime=0;}catch(e){}
+    const p=au.play();
+    const go=()=>{cancelAnimationFrame(el._raf);frame();};
+    if(p&&p.then){p.then(go,()=>needTap());}else go();
+  }
+  function needTap(){
+    if(el.querySelector('.sd-play'))return;
+    const d=document.createElement('div');d.className='sd-play';d.innerHTML='<div>Результат: '+pct+'%</div><button class="sd-b" data-a="p">▶ Увімкнути</button>';el.appendChild(d);
+  }
+  el.addEventListener('click',e=>{
+    const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+    if(k==='x')sdClose();
+    else if(k==='r'||k==='p'){const p=el.querySelector('.sd-play');if(p)p.remove();play();}
+    else if(k==='m'){au.muted=!au.muted;a.textContent=au.muted?'🔇':'🔊';a.setAttribute('aria-pressed',au.muted?'true':'false');}
+  });
+  au.muted=false;play();
+}
+function showEdit(pct){if(pct>=80)showDemchyna(pct);else showSad(pct);}
+function editOK(s){return s&&s.sid==='prompt'&&s.items.length>=10;}
 /* ================= тест ================= */
 function bodyHTML(it){
   const q=it.q;
@@ -753,7 +847,7 @@ function renderResult(el){
    '<div class="score"><div class="big">'+s.pct+'<small>%</small></div><div>'+(exam?'<span class="grade '+g[1]+'">'+g[0]+'</span>':'')+
    '<div class="stats"><span>Правильно <b>'+s.ok+' з '+n+'</b></span><span>Час <b>'+mmss(s.sec)+'</b></span></div></div></div>'+
    '<div class="cta">'+(wrongs.length?'<button class="btn" data-act="retry-wrong">Повторити помилки ('+wrongs.length+')</button>':'')+
-   (demchynaOK(s)?'<button class="btn ghost" data-act="dm">🎬 Едіт ще раз</button>':'')+'<button class="btn ghost" data-act="again">'+(exam?'Новий іспит':'Ще тренування')+'</button><button class="btn ghost" data-act="open" data-id="'+s.sid+'">До предмета</button></div></section>'+
+   (editOK(s)?'<button class="btn ghost" data-act="dm">🎬 Едіт ще раз</button>':'')+'<button class="btn ghost" data-act="again">'+(exam?'Новий іспит':'Ще тренування')+'</button><button class="btn ghost" data-act="open" data-id="'+s.sid+'">До предмета</button></div></section>'+
    '<div class="sec"><h2>За темами</h2><div class="card tb">'+tb+'</div></div>'+
    '<div class="sec"><h2>'+(wrongs.length?'Над чим попрацювати':'Без помилок')+'</h2>'+(wrongs.length?'<div class="wrong">'+wl+'</div>':'<div class="card empty">Усі відповіді правильні.</div>')+'</div>';
 }
@@ -823,7 +917,7 @@ document.addEventListener('click',function(e){
     case 'finish-no':app.confirmFinish=false;renderQuiz($('#app'));break;
     case 'finish-yes':finish();break;
     case 'quit':stopTimer();go(app.sid);break;
-    case 'dm':showDemchyna(app.session.pct);break;
+    case 'dm':showEdit(app.session.pct);break;
     case 'again':if(app.session.mode==='exam')startExam();else startPractice(P.topics,P.count,P.skip,'Тренування');break;
     case 'retry-wrong':{const qs=app.session.items.filter(it=>!isGood(it)).map(it=>it.q);startSession('practice',shuffle(qs),0,'Помилки');break;}
     case 'stopic':app.study.topic=t.dataset.id;app.study.shown=40;document.querySelectorAll('#schips .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.id===app.study.topic)));paintStudy();break;
