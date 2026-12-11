@@ -125,6 +125,7 @@ h2{font-family:var(--display);font-weight:500;font-size:18px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .tag{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
 .tag.src{background:transparent;border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.tag.vk{background:var(--ok-soft);color:var(--ok)}.tag.vc{background:var(--warn-soft);color:var(--warn)}.tag.vl{background:var(--accent-soft);color:var(--accent)}
 .qtext{font-size:clamp(18px,3.4vw,21px);font-weight:500;line-height:1.45;margin:0 0 18px;overflow-wrap:anywhere}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{display:flex;align-items:flex-start;gap:14px;text-align:left;width:100%;padding:12px 14px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;transition:border-color .12s,background .12s;overflow-wrap:anywhere}
@@ -325,7 +326,7 @@ button,.chip,.opt,.pk,.nav button{touch-action:manipulation}
   <main id="app"></main>
   <noscript><p>Для роботи сайту потрібен JavaScript.</p></noscript>
 </div>
-<script src="data/subjects.js?v=20261211a"></script>
+<script src="data/subjects.js?v=20261211d"></script>
 <script>
 (function(){
 'use strict';
@@ -382,7 +383,7 @@ function subjMeta(id){return subjects.find(s=>s.id===id);}
 function loadBank(id){
   window.QUESTION_BANKS=window.QUESTION_BANKS||{};
   if(window.QUESTION_BANKS[id])return Promise.resolve(window.QUESTION_BANKS[id]);
-  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261211a';s.onload=()=>res(window.QUESTION_BANKS[id]);s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
+  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261211d';s.onload=()=>res(window.QUESTION_BANKS[id]);s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
 }
 /* ================= навігація ================= */
 function go(name){if(location.hash.slice(1)===name){route();}else{location.hash=name;}}
@@ -566,6 +567,7 @@ function bodyHTML(it){
   }).join('');
   return '<div class="opts" role="radiogroup" aria-label="Варіанти відповіді">'+opts+'</div>';
 }
+function srcTag(q){return q.s==='k'?'<span class="tag vk" title="Відповідь підтверджена ключем викладача">✓ ключ викладача</span>':q.s==='l'?'<span class="tag vl" title="Відповідь узгоджена з лекціями, хибні варіанти складені без ключа">за лекцією</span>':q.s==='c'?'<span class="tag vc" title="Варіанти та/або відповідь складені без ключа">додумано</span>':'';}
 function qtextHTML(it){const h=fmt(it.q.q);return it.k==='f'?h.replace(/____/g,'<span class="blank">&nbsp;</span>'):h;}
 function renderQuiz(el){
   const s=app.session,it=s.items[s.i],n=s.items.length,b=app.bank;
@@ -591,7 +593,7 @@ function renderQuiz(el){
   }
   el.innerHTML='<div class="qhead"><span class="t">'+(exam?'Іспит':esc(s.label||'Тренування'))+' · '+(s.i+1)+' з '+n+'</span><span class="timer" id="timer" '+(exam&&s.limit?'':'hidden')+'>00:00</span><button class="link" data-act="quit">Вийти</button></div>'+
    '<div class="prog"><span style="width:'+(prog*100).toFixed(1)+'%"></span></div>'+
-   '<div class="card qcard"><div class="tags"><span class="tag">'+esc(tname)+'</span><span class="tag src" title="Номер у вихідному файлі">'+esc(it.q.id)+'</span></div><p class="qtext">'+qtextHTML(it)+'</p>'+bodyHTML(it)+verdict+foot+'</div>';
+   '<div class="card qcard"><div class="tags"><span class="tag">'+esc(tname)+'</span><span class="tag src" title="Номер у вихідному файлі">'+esc(it.q.id)+'</span>'+srcTag(it.q)+'</div><p class="qtext">'+qtextHTML(it)+'</p>'+bodyHTML(it)+verdict+foot+'</div>';
   if(exam&&s.limit){stopTimer();tick();app.timerId=setInterval(tick,1000);}
   else stopTimer();
   if(it.done&&!exam&&window.innerWidth<=640){const v=el.querySelector('.verdict.bad');if(v)setTimeout(()=>{try{v.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}},60);}
@@ -626,7 +628,7 @@ function renderResult(el){
   const by={};s.items.forEach(it=>{const k=it.q.t;by[k]=by[k]||{n:0,ok:0};by[k].n++;if(isGood(it))by[k].ok++;});
   const tb=b.topics.filter(t=>by[t.id]).map(t=>{const r=by[t.id];const p=Math.round(r.ok/r.n*100);return '<div class="tbr"><span>'+esc(t.title)+'</span><div class="bar"><span class="'+(p>=60?'b-m':'b-w')+'" style="width:'+p+'%"></span></div><span>'+r.ok+'/'+r.n+'</span></div>';}).join('');
   const wl=wrongs.map(it=>{
-    return '<div class="card wi"><div class="tags"><span class="tag src">'+esc(it.q.id)+'</span></div><p class="qtext">'+qtextHTML(it)+'</p>'+
+    return '<div class="card wi"><div class="tags"><span class="tag src">'+esc(it.q.id)+'</span>'+srcTag(it.q)+'</div><p class="qtext">'+qtextHTML(it)+'</p>'+
      (!hasAns(it)?'<div class="ans skip"><small>Без відповіді</small><span></span></div>':'<div class="ans you"><small>Твоя</small><span>'+yourHTML(it)+'</span></div>')+
      '<div class="ans right"><small>Правильна</small><span>'+rightHTML(it)+'</span></div>'+(it.q.n?'<div class="note meta">'+esc(it.q.n)+'</div>':'')+'</div>';}).join('');
   el.innerHTML='<section class="hero" style="padding-top:8px"><p class="eyebrow">'+(exam?'Результат іспиту':'Підсумок тренування')+'</p>'+
@@ -653,7 +655,7 @@ function studyList(){
       // правильні завжди перші у вихідних даних, тому у списку зсуваємо детерміновано
       const seed=x.id.split('').reduce((a,c)=>a+c.charCodeAt(0),0)%opts.length;
       rot=opts.slice(seed).concat(opts.slice(0,seed));}
-    return '<div class="card si'+(app.prefs.hideAns?' hide':'')+'" data-q="'+esc(x.id)+'"><div class="tags"><span class="tag">'+esc((b.topics.find(tt=>tt.id===x.t)||{}).title||'')+'</span><span class="tag src">'+esc(x.id)+'</span></div><p class="qtext">'+(k==='f'?fmt(x.q).replace(/____/g,'<span class="blank">&nbsp;</span>'):fmt(x.q))+'</p>'+(k==='m'?'<p class="hint" style="margin:-4px 0 8px">Правильних відповідей: '+x.c+'</p>':'')+rot.join('')+(app.prefs.hideAns?'<button class="btn ghost sm reveal" data-act="reveal">Показати відповідь</button>':'')+(x.n?'<div class="note meta" style="margin-top:8px">'+esc(x.n)+'</div>':'')+'</div>';}).join('');
+    return '<div class="card si'+(app.prefs.hideAns?' hide':'')+'" data-q="'+esc(x.id)+'"><div class="tags"><span class="tag">'+esc((b.topics.find(tt=>tt.id===x.t)||{}).title||'')+'</span><span class="tag src">'+esc(x.id)+'</span>'+srcTag(x)+'</div><p class="qtext">'+(k==='f'?fmt(x.q).replace(/____/g,'<span class="blank">&nbsp;</span>'):fmt(x.q))+'</p>'+(k==='m'?'<p class="hint" style="margin:-4px 0 8px">Правильних відповідей: '+x.c+'</p>':'')+rot.join('')+(app.prefs.hideAns?'<button class="btn ghost sm reveal" data-act="reveal">Показати відповідь</button>':'')+(x.n?'<div class="note meta" style="margin-top:8px">'+esc(x.n)+'</div>':'')+'</div>';}).join('');
   const more=items.length>shown.length?'<button class="btn ghost" data-act="more" style="align-self:center">Показати ще ('+(items.length-shown.length)+')</button>':'';
   return {count:items.length,html:html||'<div class="empty">Нічого не знайдено. Спробуй інше слово.</div>',more:more};
 }
