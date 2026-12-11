@@ -126,6 +126,31 @@ h2{font-family:var(--display);font-weight:500;font-size:18px}
 .tag{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
 .tag.src{background:transparent;border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
 .tag.vk{background:var(--ok-soft);color:var(--ok)}.tag.vc{background:var(--warn-soft);color:var(--warn)}.tag.vl{background:var(--accent-soft);color:var(--accent)}
+/* ===== едіт «Демчина пишається тобою» ===== */
+#dm{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;color:#fff;font-family:var(--display);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#dm .dm-stage{position:absolute;inset:0;will-change:transform}
+#dm .dm-img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.15) brightness(.35);will-change:transform,filter}
+#dm .dm-ghost{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 18%;mix-blend-mode:screen;opacity:0;pointer-events:none;will-change:transform,opacity}
+#dm .dm-ghost.r{filter:grayscale(1) contrast(1.3) sepia(1) saturate(9) hue-rotate(-52deg)}
+#dm .dm-ghost.c{filter:grayscale(1) contrast(1.3) sepia(1) saturate(9) hue-rotate(128deg)}
+#dm .dm-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(0,0,0,0) 28%,rgba(0,0,0,.78) 100%);pointer-events:none}
+#dm .dm-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px);mix-blend-mode:multiply;pointer-events:none;opacity:.7}
+#dm .dm-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#dm .dm-txt{position:absolute;left:0;right:0;bottom:7%;display:flex;flex-direction:column;align-items:center;gap:.1em;text-align:center;pointer-events:none;padding:0 12px}
+#dm .dm-l{font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;font-size:clamp(30px,9.6vw,92px);opacity:0;text-shadow:0 0 22px rgba(0,0,0,.9),0 4px 0 #000;transform:scale(2.6)}
+#dm .dm-l.b{font-size:clamp(22px,6.4vw,62px);font-weight:700}
+#dm .dm-l.on{animation:dmslam .32s cubic-bezier(.2,.9,.25,1.2) forwards}
+#dm .dm-l.red{color:#ff2a2a}
+@keyframes dmslam{0%{opacity:0;transform:scale(2.8)}35%{opacity:1}100%{opacity:1;transform:scale(1)}}
+#dm .dm-pre{position:absolute;left:0;right:0;top:44%;text-align:center;font-weight:600;font-size:clamp(14px,3.4vw,22px);letter-spacing:.28em;text-transform:uppercase;opacity:0;transition:opacity .6s;color:#ddd;text-shadow:0 0 12px #000}
+#dm .dm-pre.on{opacity:.9}
+#dm .dm-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:8px;padding:12px;z-index:3}
+#dm .dm-b{appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;border-radius:99px;padding:9px 15px;font:600 14px/1 var(--display,system-ui);cursor:pointer;backdrop-filter:blur(4px)}
+#dm .dm-b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#dm .dm-play{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);text-align:center;padding:24px;font-weight:700;font-size:clamp(16px,4vw,24px)}
+#dm .dm-play button{font-size:20px;padding:14px 28px}
+@media (prefers-reduced-motion:reduce){#dm .dm-l.on{animation-duration:.01s}}
+
 .qtext{font-size:clamp(18px,3.4vw,21px);font-weight:500;line-height:1.45;margin:0 0 18px;overflow-wrap:anywhere}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{display:flex;align-items:flex-start;gap:14px;text-align:left;width:100%;padding:12px 14px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;transition:border-color .12s,background .12s;overflow-wrap:anywhere}
@@ -326,7 +351,7 @@ button,.chip,.opt,.pk,.nav button{touch-action:manipulation}
   <main id="app"></main>
   <noscript><p>Для роботи сайту потрібен JavaScript.</p></noscript>
 </div>
-<script src="data/subjects.js?v=20261211d"></script>
+<script src="data/subjects.js?v=20261211e"></script>
 <script>
 (function(){
 'use strict';
@@ -383,7 +408,7 @@ function subjMeta(id){return subjects.find(s=>s.id===id);}
 function loadBank(id){
   window.QUESTION_BANKS=window.QUESTION_BANKS||{};
   if(window.QUESTION_BANKS[id])return Promise.resolve(window.QUESTION_BANKS[id]);
-  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261211d';s.onload=()=>res(window.QUESTION_BANKS[id]);s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
+  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261211e';s.onload=()=>{if(id==='prompt')dmLoad();res(window.QUESTION_BANKS[id]);};s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
 }
 /* ================= навігація ================= */
 function go(name){if(location.hash.slice(1)===name){route();}else{location.hash=name;}}
@@ -532,7 +557,100 @@ function finish(auto){
   s.ok=ok;s.pct=Math.round(ok/s.items.length*100);
   if(s.mode==='exam'){const ex=store.sub(sid).exams;ex.unshift({ts:Date.now(),pct:s.pct,ok:ok,n:s.items.length,sec:Math.round(s.sec)});ex.length=Math.min(ex.length,20);}
   store.save();go(sid+'-result');
+  if(demchynaOK(s))showDemchyna(s.pct);
 }
+
+/* ================= едіт «Демчина пишається тобою» ================= */
+const DM={drop:4.22,assets:null,open:false};
+function dmLoad(){
+  if(DM.assets)return DM.assets;
+  DM.assets=new Promise(res=>{
+    const v='?v=20261211e';
+    const img=new Image();img.src='data/edit/demchyna.jpg'+v;
+    const sc=document.createElement('script');sc.src='data/edit/env.js'+v;
+    const au=new Audio();au.preload='auto';au.src='data/edit/drop.mp3'+v;
+    let n=0;const done=()=>{if(++n===2)res({img:img,au:au});};
+    img.onload=img.onerror=done;
+    sc.onload=sc.onerror=done;document.head.appendChild(sc);
+  });
+  return DM.assets;
+}
+function dmClose(){
+  const el=document.getElementById('dm');if(!el)return;
+  if(el._raf)cancelAnimationFrame(el._raf);
+  if(el._au){try{el._au.pause();}catch(e){}}
+  el.remove();DM.open=false;document.removeEventListener('keydown',dmKey);document.body.style.overflow='';
+}
+function dmKey(e){if(e.key==='Escape')dmClose();}
+async function showDemchyna(pct){
+  if(DM.open)dmClose();
+  DM.open=true;
+  const A=await dmLoad();
+  if(!DM.open)return;
+  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const K=rm?.2:1;
+  const el=document.createElement('div');el.id='dm';el.setAttribute('role','dialog');el.setAttribute('aria-label','Демчина пишається тобою');
+  const src=A.img.src;
+  el.innerHTML='<div class="dm-stage"><img class="dm-img" alt="" src="'+src+'"><img class="dm-ghost r" alt="" src="'+src+'"><img class="dm-ghost c" alt="" src="'+src+'"><div class="dm-vig"></div><div class="dm-scan"></div>'+
+   '<div class="dm-pre">Результат: '+pct+'%</div>'+
+   '<div class="dm-txt"><div class="dm-l red">Демчина</div><div class="dm-l">пишається</div><div class="dm-l red">тобою</div><div class="dm-l b">'+pct+'% · так тримати</div></div></div>'+
+   '<div class="dm-flash"></div>'+
+   '<div class="dm-top"><button class="dm-b" data-a="x">✕ Закрити</button><span><button class="dm-b" data-a="r">↻ Ще раз</button> <button class="dm-b" data-a="m" aria-pressed="false">🔊</button></span></div>';
+  document.body.appendChild(el);document.body.style.overflow='hidden';
+  document.addEventListener('keydown',dmKey);
+  const au=A.au;el._au=au;
+  const stage=el.querySelector('.dm-stage'),img=el.querySelector('.dm-img'),gr=el.querySelector('.dm-ghost.r'),gc=el.querySelector('.dm-ghost.c'),vig=el.querySelector('.dm-vig'),fl=el.querySelector('.dm-flash'),pre=el.querySelector('.dm-pre'),L=[].slice.call(el.querySelectorAll('.dm-l'));
+  const ENV=window.DEMCH_ENV||[];const NF=Math.floor(ENV.length/3);
+  const times=[DM.drop+.03,DM.drop+.5,DM.drop+.95,DM.drop+2.3];
+  let started=false;
+  function reset(){L.forEach(x=>x.classList.remove('on'));pre.classList.remove('on');fl.style.opacity=0;}
+  function frame(){
+    el._raf=requestAnimationFrame(frame);
+    const t=au.currentTime,i=Math.min(NF-1,Math.max(0,Math.floor(t*50)));
+    const b=NF?ENV[i*3]/255:0,h=NF?ENV[i*3+1]/255:0,v=NF?ENV[i*3+2]/255:0;
+    const pr=Math.min(1,t/DM.drop);
+    let sc,br,sh,gh;
+    if(t<DM.drop){
+      sc=1+.1*pr+.025*b*K;br=.3+.3*pr+.12*b;sh=(pr*pr*7+h*5)*K;gh=pr*pr*.25*K;
+      if(pr>.1)pre.classList.add('on');
+    }else{
+      const a=t-DM.drop;
+      sc=1.13+.04*Math.min(1,a/6)+(.055*b+.05*h)*K;br=.78+.2*b+.1*h;sh=(5+16*h)*K;gh=(.15+.7*h)*K;
+      fl.style.opacity=Math.max(0,1-a/.35)*(rm?.3:1);
+      pre.classList.remove('on');
+    }
+    for(let k=0;k<times.length;k++)if(t>=times[k]&&!L[k].classList.contains('on'))L[k].classList.add('on');
+    const dx=(Math.random()-.5)*sh,dy=(Math.random()-.5)*sh;
+    stage.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)';
+    img.style.transform='scale('+sc.toFixed(3)+')';
+    img.style.filter='grayscale(1) contrast('+(1.1+.15*b).toFixed(2)+') brightness('+br.toFixed(2)+')';
+    const off=(h*16+b*4)*K;
+    gr.style.transform='translate('+(-off).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';gc.style.transform='translate('+off.toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
+    gr.style.opacity=gc.style.opacity=Math.min(.85,gh).toFixed(2);
+    vig.style.opacity=(1-.3*b).toFixed(2);
+  }
+  function play(){
+    reset();try{au.currentTime=0;}catch(e){}
+    const p=au.play();
+    const go=()=>{if(!started){started=true;}cancelAnimationFrame(el._raf);frame();};
+    if(p&&p.then){p.then(go,()=>needTap());}else go();
+  }
+  function needTap(){
+    if(el.querySelector('.dm-play'))return;
+    const d=document.createElement('div');d.className='dm-play';d.innerHTML='<div>Ти пройшов тест на '+pct+'%</div><button class="dm-b" data-a="p">▶ Увімкнути</button>';el.appendChild(d);
+  }
+  el.addEventListener('click',e=>{
+    const a=e.target.closest('[data-a]');if(!a)return;
+    const k=a.dataset.a;
+    if(k==='x')dmClose();
+    else if(k==='r'){const p=el.querySelector('.dm-play');if(p)p.remove();play();}
+    else if(k==='p'){const p=el.querySelector('.dm-play');if(p)p.remove();play();}
+    else if(k==='m'){au.muted=!au.muted;a.textContent=au.muted?'🔇':'🔊';a.setAttribute('aria-pressed',au.muted?'true':'false');}
+  });
+  au.muted=false;
+  play();
+}
+function demchynaOK(s){return s&&s.sid==='prompt'&&s.pct>=80&&s.items.length>=10;}
 /* ================= тест ================= */
 function bodyHTML(it){
   const q=it.q;
@@ -635,7 +753,7 @@ function renderResult(el){
    '<div class="score"><div class="big">'+s.pct+'<small>%</small></div><div>'+(exam?'<span class="grade '+g[1]+'">'+g[0]+'</span>':'')+
    '<div class="stats"><span>Правильно <b>'+s.ok+' з '+n+'</b></span><span>Час <b>'+mmss(s.sec)+'</b></span></div></div></div>'+
    '<div class="cta">'+(wrongs.length?'<button class="btn" data-act="retry-wrong">Повторити помилки ('+wrongs.length+')</button>':'')+
-   '<button class="btn ghost" data-act="again">'+(exam?'Новий іспит':'Ще тренування')+'</button><button class="btn ghost" data-act="open" data-id="'+s.sid+'">До предмета</button></div></section>'+
+   (demchynaOK(s)?'<button class="btn ghost" data-act="dm">🎬 Едіт ще раз</button>':'')+'<button class="btn ghost" data-act="again">'+(exam?'Новий іспит':'Ще тренування')+'</button><button class="btn ghost" data-act="open" data-id="'+s.sid+'">До предмета</button></div></section>'+
    '<div class="sec"><h2>За темами</h2><div class="card tb">'+tb+'</div></div>'+
    '<div class="sec"><h2>'+(wrongs.length?'Над чим попрацювати':'Без помилок')+'</h2>'+(wrongs.length?'<div class="wrong">'+wl+'</div>':'<div class="card empty">Усі відповіді правильні.</div>')+'</div>';
 }
@@ -705,6 +823,7 @@ document.addEventListener('click',function(e){
     case 'finish-no':app.confirmFinish=false;renderQuiz($('#app'));break;
     case 'finish-yes':finish();break;
     case 'quit':stopTimer();go(app.sid);break;
+    case 'dm':showDemchyna(app.session.pct);break;
     case 'again':if(app.session.mode==='exam')startExam();else startPractice(P.topics,P.count,P.skip,'Тренування');break;
     case 'retry-wrong':{const qs=app.session.items.filter(it=>!isGood(it)).map(it=>it.q);startSession('practice',shuffle(qs),0,'Помилки');break;}
     case 'stopic':app.study.topic=t.dataset.id;app.study.shown=40;document.querySelectorAll('#schips .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.id===app.study.topic)));paintStudy();break;
