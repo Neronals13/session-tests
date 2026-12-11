@@ -54,5 +54,6 @@ window.SUBJECTS=[
   "file": "data/amo2.js",
   "count": 94,
   "topics": 5
- }
+ },
+ {id:"prompt",title:"Промпт-інжиніринг",hint:"LLM, токени, embeddings, техніки промптингу, RAG, параметри генерації",file:"data/prompt.js",count:120,topics:6}
 ];
