@@ -55,5 +55,6 @@ window.SUBJECTS=[
   "count": 94,
   "topics": 5
  },
- {id:"prompt",title:"Промпт-інжиніринг",hint:"LLM, токени, embeddings, техніки промптингу, RAG, параметри генерації",file:"data/prompt.js",count:120,topics:6}
+ {id:"prompt",title:"Промпт-інжиніринг",hint:"LLM, токени, embeddings, техніки промптингу, RAG, параметри генерації",file:"data/prompt.js",count:120,topics:6},
+ {id:"parallel",title:"Паралельні та розподілені обчислення",hint:"Паралелізм, моделі, синхронізація, потоки Java",file:"data/parallel.js",count:50,topics:5}
 ];
