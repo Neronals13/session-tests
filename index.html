@@ -125,7 +125,7 @@ h2{font-family:var(--display);font-weight:500;font-size:18px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .tag{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
 .tag.src{background:transparent;border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
-.tag.vk{background:var(--ok-soft);color:var(--ok)}.tag.vc{background:var(--warn-soft);color:var(--warn)}.tag.vl{background:var(--accent-soft);color:var(--accent)}
+.tag.vk{background:var(--ok-soft);color:var(--ok)}.tag.vc{background:var(--warn-soft);color:var(--warn)}.tag.vl{background:var(--accent-soft);color:var(--accent)}.tag.vg{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px currentColor}
 /* ===== едіт «Демчина пишається тобою» ===== */
 #dm{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;color:#fff;font-family:var(--display);-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #dm .dm-stage{position:absolute;inset:0;will-change:transform}
@@ -374,7 +374,7 @@ button,.chip,.opt,.pk,.nav button{touch-action:manipulation}
   <main id="app"></main>
   <noscript><p>Для роботи сайту потрібен JavaScript.</p></noscript>
 </div>
-<script src="data/subjects.js?v=20261214a"></script>
+<script src="data/subjects.js?v=20261215a"></script>
 <script>
 (function(){
 'use strict';
@@ -431,7 +431,7 @@ function subjMeta(id){return subjects.find(s=>s.id===id);}
 function loadBank(id){
   window.QUESTION_BANKS=window.QUESTION_BANKS||{};
   if(window.QUESTION_BANKS[id])return Promise.resolve(window.QUESTION_BANKS[id]);
-  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261214a';s.onload=()=>{if(id==='prompt'){dmLoad();sdLoad();}res(window.QUESTION_BANKS[id]);};s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
+  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261215a';s.onload=()=>{if(id==='prompt'){dmLoad();sdLoad();}res(window.QUESTION_BANKS[id]);};s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
 }
 /* ================= навігація ================= */
 function go(name){if(location.hash.slice(1)===name){route();}else{location.hash=name;}}
@@ -588,7 +588,7 @@ const DM={drop:4.22,assets:null,open:false};
 function dmLoad(){
   if(DM.assets)return DM.assets;
   DM.assets=new Promise(res=>{
-    const v='?v=20261214a';
+    const v='?v=20261215a';
     const img=new Image();img.src='data/edit/demchyna.jpg'+v;
     const sc=document.createElement('script');sc.src='data/edit/env.js'+v;
     const au=new Audio();au.preload='auto';au.src='data/edit/drop.mp3'+v;
@@ -679,7 +679,7 @@ const SD={assets:null};
 function sdLoad(){
   if(SD.assets)return SD.assets;
   SD.assets=new Promise(res=>{
-    const v='?v=20261214a';
+    const v='?v=20261215a';
     const img=new Image();img.src='data/edit/sad.jpg'+v;
     const sc=document.createElement('script');sc.src='data/edit/env_sad.js'+v;
     const au=new Audio();au.preload='auto';au.src='data/edit/sad.mp3'+v;
@@ -779,7 +779,7 @@ function bodyHTML(it){
   }).join('');
   return '<div class="opts" role="radiogroup" aria-label="Варіанти відповіді">'+opts+'</div>';
 }
-function srcTag(q){return q.s==='k'?'<span class="tag vk" title="Відповідь підтверджена ключем викладача">✓ ключ викладача</span>':q.s==='l'?'<span class="tag vl" title="Відповідь узгоджена з лекціями, хибні варіанти складені без ключа">за лекцією</span>':q.s==='c'?'<span class="tag vc" title="Варіанти та/або відповідь складені без ключа">додумано</span>':'';}
+function srcTag(q){return q.s==='k'?'<span class="tag vk" title="Відповідь підтверджена ключем викладача">✓ ключ викладача</span>':q.s==='l'?'<span class="tag vl" title="Відповідь узгоджена з лекціями, хибні варіанти складені без ключа">за лекцією</span>':q.s==='g'?'<span class="tag vg" title="Питання та відповідь взято з тесту одногрупника">від одногрупника</span>':q.s==='c'?'<span class="tag vc" title="Варіанти та/або відповідь складені без ключа">додумано</span>':'';}
 function qtextHTML(it){const h=fmt(it.q.q);return it.k==='f'?h.replace(/____/g,'<span class="blank">&nbsp;</span>'):h;}
 function renderQuiz(el){
   const s=app.session,it=s.items[s.i],n=s.items.length,b=app.bank;
