@@ -374,7 +374,7 @@ button,.chip,.opt,.pk,.nav button{touch-action:manipulation}
   <main id="app"></main>
   <noscript><p>Для роботи сайту потрібен JavaScript.</p></noscript>
 </div>
-<script src="data/subjects.js?v=20261215a"></script>
+<script src="data/subjects.js?v=20261219a"></script>
 <script>
 (function(){
 'use strict';
@@ -431,7 +431,7 @@ function subjMeta(id){return subjects.find(s=>s.id===id);}
 function loadBank(id){
   window.QUESTION_BANKS=window.QUESTION_BANKS||{};
   if(window.QUESTION_BANKS[id])return Promise.resolve(window.QUESTION_BANKS[id]);
-  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261215a';s.onload=()=>{if(id==='prompt'){dmLoad();sdLoad();}res(window.QUESTION_BANKS[id]);};s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
+  return new Promise((res,rej)=>{const m=subjMeta(id);if(!m)return rej(new Error('no subject'));const s=document.createElement('script');s.src=m.file+'?v=20261219a';s.onload=()=>{if(id==='prompt'){dmLoad();sdLoad();}res(window.QUESTION_BANKS[id]);};s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
 }
 /* ================= навігація ================= */
 function go(name){if(location.hash.slice(1)===name){route();}else{location.hash=name;}}
@@ -588,7 +588,7 @@ const DM={drop:4.22,assets:null,open:false};
 function dmLoad(){
   if(DM.assets)return DM.assets;
   DM.assets=new Promise(res=>{
-    const v='?v=20261215a';
+    const v='?v=20261219a';
     const img=new Image();img.src='data/edit/demchyna.jpg'+v;
     const sc=document.createElement('script');sc.src='data/edit/env.js'+v;
     const au=new Audio();au.preload='auto';au.src='data/edit/drop.mp3'+v;
@@ -679,7 +679,7 @@ const SD={assets:null};
 function sdLoad(){
   if(SD.assets)return SD.assets;
   SD.assets=new Promise(res=>{
-    const v='?v=20261215a';
+    const v='?v=20261219a';
     const img=new Image();img.src='data/edit/sad.jpg'+v;
     const sc=document.createElement('script');sc.src='data/edit/env_sad.js'+v;
     const au=new Audio();au.preload='auto';au.src='data/edit/sad.mp3'+v;
